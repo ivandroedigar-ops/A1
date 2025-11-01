@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H2K & Restaurante </title>
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #F4A460;
+            --light-color: #FFF8DC;
+            --dark-color: #5D4037;
+            --text-color: #333;
+            --white: #fff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .btn-reserva {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-reserva:hover {
+            background-color: #e6954c;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://nampula.visitmozambique.gov.mz/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-17-at-11.11.04-768x768.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn-hero {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-hero:hover {
+            background-color: #e6954c;
+        }
+        
+        /* Seções */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        /* Sobre */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .menu-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .menu-item-title h3 {
+            color: var(--dark-color);
+        }
+        
+        .menu-item-price {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        /* Reservas */
+        .reservation {
+            background-color: var(--white);
+        }
+        
+        .reservation-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--light-color);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background-color: #7a3a10;
+        }
+        
+        /* Eventos */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .event-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .event-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .event-card-content {
+            padding: 1.5rem;
+        }
+        
+        .event-date {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .modal-title {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                H2K& Restaurante 
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#about">Grupo</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reservation">Reservas</a></li>
+                    <li><a href="#events">Eventos</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="btn-reserva" id="openReservationModal">Fazer Reserva</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>H2K o melhor da gastronomia moçambicana </h1>
+            <p>Descubra sabores únicos em um ambiente sofisticado e acolhedor. Reserve sua mesa para uma experiência memorável.</p>
+            <button class="btn-hero" id="openReservationModalHero">Fazer Reserva Agora</button>
+        </div>
+    </section>
+
+    <!-- Grupo -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Elementos do Grupo A1</h2>
+            </div>
+            <div class="abougt-content">
+                <div class="about-text">
+                    <p>Delfina Simone Domingos N°21</p>
+                    <p>Eltina Eurico Varine N°27</p>
+                    <p>Fidência Guilherme Caetano N°33</p>
+                    <p>Gervacia Louvado Victor N°34</p>
+<p>Iara Alexandre Amisse N°37</p>
+<p>Ivandro Edigar Tawakali N°40</p>
+<p>Massote Massote N°46</p>
+<p>Norezia Carlos Vicente N°53</p>
+<p>Sara Lucas Muimela N°57</p>
+                </div>
+                <div class="about-image">
+                    <img src="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nosso Menu</h2>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://www.sabornamesa.com.br/media/k2/items/cache/5dfd7c770d8ffc7dbd51a07aae4c17a6_XL.jpg" alt="Prato 1">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>Arroz com Feijão</h3>
+                            <span class="menu-item-price">MT250</span>
+                        </div>
+                        <p>Arroz com feijão no melhor sabor.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://www.moz.life/wp-content/uploads/2017/09/Gastronomia-Tete.jpg" alt="Prato 2">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>Peixe com Xima</h3>
+                            <span class="menu-item-price">MT250</span>
+                        </div>
+                        <p>Xima com peixe do melhor sabor.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR22yHfI2uxhxYiQhJxClRgkyt3BNGOx-WooS9EyJQDfZr1zS1ymMNIVaC0&s=10" alt="Prato 3">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>Esparguete com camarão</h3>
+                            <span class="menu-item-price">MT350</span>
+                        </div>
+                        <p>Esparguete com camarão no melhor sabor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservas -->
+    <section id="reservation" class="reservation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Faça sua Reserva</h2>
+            </div>
+            <div class="reservation-form">
+                <form id="reservationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nome Completo</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Telefone</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Data</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="time">Horário</label>
+                            <input type="time" id="time" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Número de Pessoas</label>
+                            <select id="guests" class="form-control" required>
+                                <option value="">Selecione</option>
+                                <option value="1">1 pessoa</option>
+                                <option value="2">2 pessoas</option>
+                                <option value="3">3 pessoas</option>
+                                <option value="4">4 pessoas</option>
+                                <option value="5">5 pessoas</option>
+                                <option value="6">6 pessoas</option>
+                                <option value="7">7 pessoas</option>
+                                <option value="8">8 pessoas</option>
+                                <option value="9">9+ pessoas (grupo)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="special-requests">Pedidos Especiais</label>
+                        <textarea id="special-requests" class="form-control" rows="4" placeholder="Alergias, restrições alimentares, ocasião especial..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Confirmar Reserva</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eventos -->
+    <section id="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Eventos Especiais</h2>
+
+            </div>
+            <div class="events-grid">
+                <div class="event-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1m9t-dwpBqqYNkVu1yvogMFg_rd8feIjtGPLWqlf10Cq7pg5ti4JMyaPo&s=10" alt="Jantar Romântico">
+                    <div class="event-card-content">
+                        <div class="event-date">Todo dia 14 - 19:00 às 23:00</div>
+                        <h3>Jantar Romântico</h3>
+                        <p>Uma noite especial com menu degustação, música ao vivo e ambiente intimista. Perfeito para casais.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <img src="https://images.unsplash.com/photo-1532634922-8fe0b757fb13?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jantar de Grupo">
+                    <div class="event-card-content">
+                        <div class="event-date">Toda sexta-feira - 20:00 às 00:00</div>
+                        <h3>Noite de Grupos</h3>
+                        <p>Menu especial para grupos com preços diferenciados. Ideal para celebrações com amigos e familiares.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <img src="https://cms-bomgourmet.s3.amazonaws.com/bomgourmet/2018/09/201809/black-chefs-6-edb163c0.jpg" alt="Degustação de Vinhos">
+                    <div class="event-card-content">
+                        <div class="event-date">Primeira terça do mês - 19:30</div>
+                        <h3>Degustação de Vinhos</h3>
+                        <p>Harmonização de vinhos selecionados com pratos especiais do chef. Inclui explicação de sommelier.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sobre Nos</h3>
+                    <p>O H2K Restaurante é um restaurante dos sabores agradáveis com pratos especiais Moçambicanos e fizemos entregas domiciliar desde 2025 somos profissionais com os nossos serviços.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Horário de Funcionamento</h3>
+                    <ul>
+                        <li>Segunda a Quinta: 07:00 - 22:00</li>
+                        <li>Sexta e Sábado: 08:00 - 00:00</li>
+                        <li>Domingo: 08:00 - 20:00</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Rua das Flores,  </li>
+                        <li><i class="fas fa-phone"></i> +(258) 869631284</li>
+                        <li><i class="fas fa-envelope"></i> ivandroedigar@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 H2K Restaurante. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeConfirmationModal">&times;</span>
+            <h2 class="modal-title">Reserva Confirmada!</h2>
+            <p>Sua reserva foi realizada com sucesso. Enviamos um e-mail de confirmação com os detalhes.</p>
+            <p>Em caso de cancelamento, pedimos que nos avise com pelo menos 2 horas de antecedência.</p>
+            <button class="btn-submit" id="closeConfirmationBtn">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Abrir modal de confirmação quando o formulário for enviado
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('confirmationModal').style.display = 'flex';
+        });
+
+        // Fechar modal de confirmação
+        document.getElementById('closeConfirmationModal').addEventListener('click', function() {
+            document.getElementById('confirmationModal').style.display = 'none';
+        });
+
+        document.getElementById('closeConfirmationBtn').addEventListener('click', function() {
+            document.getElementById('confirmationModal').style.display = 'none';
+        });
+
+        // Abrir modal de reserva pelos botões
+        document.getElementById('openReservationModal').addEventListener('click', function() {
+            document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('openReservationModalHero').addEventListener('click', function() {
+            document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Navegação suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Definir data mínima para reservas (hoje)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+    </script>
+</body>
+</html>
